@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Admin Dashboard — Island Fade Barbershop</title>
+<meta name="description" content="Admin Dashboard. Island Fade Barbershop — Sharp cuts, island swagger. Kaneohe, Oahu. (808) 555-0112"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="logo-wrap">
+      <svg viewBox="0 0 44 44" fill="none" width="42" height="42" aria-label="Island Fade Barbershop logo" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="40" height="40" rx="4" fill="#212F3C"/>
+  <rect x="2" y="2" width="40" height="40" rx="4" stroke="#C0392B" stroke-width="1.5"/>
+  <text x="22" y="30" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#C0392B" text-anchor="middle">F</text>
+  <line x1="8" y1="12" x2="36" y2="12" stroke="#C0392B" stroke-width="1.5" opacity="0.5"/>
+  <line x1="8" y1="32" x2="36" y2="32" stroke="#C0392B" stroke-width="1.5" opacity="0.5"/>
+</svg>
+      <div class="logo-text">Island Fade<span>Barbershop · Kaneohe, Oahu</span></div>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="reviews.html">Reviews</a>
+      <a href="booking.html" class="btn-nav">Book Now</a>
+    </nav>
+    <div class="header-actions">
+      <button class="dark-toggle" id="darkToggle">🌙</button>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-nav" id="mobileNav">
+  <a href="index.html">Home</a><a href="services.html">Services</a><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="reviews.html">Reviews</a><a href="booking.html">Book Now</a>
+</nav>
+
+<div id="adminLogin">
+  <div class="login-card">
+    <h2>Admin Login</h2>
+    <p>Island Fade Barbershop — Staff Portal</p>
+    <form id="loginForm">
+      <div class="form-group"><label>Password</label><input type="password" id="adminPw" placeholder="Enter password" /></div>
+      <p id="loginError" style="color:#e74c3c;font-size:0.82rem;margin-bottom:10px;"></p>
+      <button type="submit" class="btn-primary" style="width:100%;">Login →</button>
+    </form>
+  </div>
+</div>
+<div id="adminDash">
+  <div class="dash-header"><h1>Island Fade — Admin</h1><button class="btn-outline" onclick="document.getElementById('adminDash').style.display='none';document.getElementById('adminLogin').style.display='flex';" style="color:#fff;border-color:rgba(255,255,255,0.35);font-size:0.78rem;padding:7px 14px;">Logout</button></div>
+  <div class="dash-stats">
+    <div class="dash-stat"><div class="num">22</div><div class="lbl">Bookings Today</div></div>
+    <div class="dash-stat"><div class="num">4</div><div class="lbl">Barbers Active</div></div>
+    <div class="dash-stat"><div class="num">$1,240</div><div class="lbl">Today Revenue</div></div>
+    <div class="dash-stat"><div class="num">18</div><div class="lbl">Walk-Ins This Week</div></div>
+  </div>
+  <div class="dash-tabs">
+    <button class="dash-tab active" onclick="switchTab('bookings')">Appointments</button>
+    <button class="dash-tab" onclick="switchTab('messages')">Messages</button>
+    <button class="dash-tab" onclick="switchTab('reviews')">Reviews</button>
+  </div>
+  <div class="tab-panel active" id="tab-bookings"><div class="dash-section"><h3>Today's Appointments</h3><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Time</th><th>Client</th><th>Service</th><th>Barber</th><th>Status</th></tr></thead><tbody>
+    <tr><td>9:00 AM</td><td>Makoa Lau</td><td>Skin Fade</td><td>Kai</td><td><span class="badge badge-blue">Completed</span></td></tr>
+    <tr><td>10:00 AM</td><td>Tina Higa (kid)</td><td>Kids Cut</td><td>Remy</td><td><span class="badge badge-green">Confirmed</span></td></tr>
+    <tr><td>11:00 AM</td><td>Leo K.</td><td>Cut + Beard</td><td>Kai</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+    <tr><td>2:00 PM</td><td>Sam Yamada</td><td>Mid Fade</td><td>Alika</td><td><span class="badge badge-yellow">Pending</span></td></tr>
+  </tbody></table></div></div></div>
+  <div class="tab-panel" id="tab-messages"><div class="dash-section"><h3>Messages</h3><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Message</th></tr></thead><tbody>
+    <tr><td>Jul 1</td><td>Nate F.</td><td>(808) 555-0301</td><td>Do you have any openings this Saturday afternoon?</td></tr>
+    <tr><td>Jul 2</td><td>Ryan C.</td><td>(808) 555-0302</td><td>Can I bring my brother and cousin in at the same time?</td></tr>
+  </tbody></table></div></div></div>
+  <div class="tab-panel" id="tab-reviews"><div class="dash-section"><h3>Recent Reviews</h3><div style="overflow-x:auto;"><table class="data-table"><thead><tr><th>Date</th><th>Reviewer</th><th>Rating</th><th>Comment</th></tr></thead><tbody>
+    <tr><td>Jun 2025</td><td>Makoa Lau</td><td>⭐⭐⭐⭐⭐</td><td>Best fade in Hawaii. Worth every mile.</td></tr>
+    <tr><td>May 2025</td><td>Tina Higa</td><td>⭐⭐⭐⭐⭐</td><td>Patient with my kid, excellent cut.</td></tr>
+  </tbody></table></div></div></div>
+</div>
+<script>function switchTab(id){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.dash-tab').forEach(t=>t.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');event.target.classList.add('active');}</script>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="font-family:'Oswald',sans-serif;font-weight:700;font-size:1.2rem;color:#fff;">Island Fade Barbershop</div>
+        <p>45-939 Kamehameha Hwy, Kaneohe, HI 96744<br>(808) 555-0112<br>Mon–Sat 9am–7pm · Sun 10am–5pm</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><a href="services.html">Fades & Tapers</a><a href="services.html">Beard Trims</a><a href="services.html">Hot Towel Shave</a><a href="services.html">Kids Cuts</a></div>
+      <div class="footer-col"><h4>Info</h4><a href="about.html">About Us</a><a href="gallery.html">Gallery</a><a href="blog.html">Blog</a><a href="faq.html">FAQ</a><a href="reviews.html">Reviews</a></div>
+      <div class="footer-col"><h4>Book</h4><a href="booking.html">Book Appointment</a><a href="tel:8085550112">(808) 555-0112</a><a href="admin.html">Admin</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Island Fade Barbershop. 45-939 Kamehameha Hwy, Kaneohe, HI 96744</span>
+      <span>Powered by <a href="https://designholistically.com" target="_blank">Design Holistically</a></span>
+    </div>
+  </div>
+</footer>
+<button class="back-top" id="backTop">↑</button>
+<script src="js/main.js"></script>
+</body>
+</html>
